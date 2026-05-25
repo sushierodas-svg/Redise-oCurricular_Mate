@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rediseño del curso de Matemática | Escolaris</title>
+  <style>
+    :root{
+      --naranja:#db6015;
+      --amarillo:#f7be00;
+      --azul:#244b5a;
+      --rojo:#993921;
+      --fondo:#f0f8ff;
+      --blanco:#ffffff;
+      --gris:#eef3f5;
+      --texto:#24313a;
+      --verde:#2d8a57;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:linear-gradient(135deg,var(--fondo),#ffffff 55%,#fff7df);
+      color:var(--texto);
+      line-height:1.5;
+    }
+
+    .deck{
+      width:100%;
+      min-height:100vh;
+      scroll-snap-type:y mandatory;
+      overflow-y:auto;
+    }
+
+    .slide{
+      min-height:100vh;
+      padding:48px 7vw;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      scroll-snap-align:start;
+      position:relative;
+    }
+
+    .slide::before{
+      content:"";
+      position:absolute;
+      inset:22px;
+      border:1px solid rgba(36,75,90,.12);
+      border-radius:30px;
+      pointer-events:none;
+    }
+
+    .brand{
+      position:absolute;
+      top:34px;
+      left:7vw;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--azul);
+      font-weight:800;
+      letter-spacing:.3px;
+      z-index:2;
+    }
+
+    .owl{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 42%, #fff 0 28%, var(--amarillo) 29% 55%, var(--naranja) 56% 100%);
+      border:3px solid var(--azul);
+      position:relative;
+      box-shadow:0 6px 16px rgba(36,75,90,.15);
+    }
+
+    .owl::before,
+    .owl::after{
+      content:"";
+      position:absolute;
+      top:12px;
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--azul);
+    }
+    .owl::before{left:10px}
+    .owl::after{right:10px}
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(219,96,21,.12);
+      color:var(--rojo);
+      border:1px solid rgba(219,96,21,.18);
+      border-radius:999px;
+      padding:8px 14px;
+      font-weight:700;
+      font-size:.9rem;
+      margin-bottom:18px;
+      width:max-content;
+    }
+
+    h1{
+      color:var(--azul);
+      font-size:clamp(2.3rem,5vw,5.1rem);
+      line-height:1.05;
+      max-width:980px;
+      margin-bottom:22px;
+      letter-spacing:-1.5px;
+    }
+
+    h2{
+      color:var(--azul);
+      font-size:clamp(2rem,4vw,3.8rem);
+      line-height:1.08;
+      margin-bottom:22px;
+      letter-spacing:-1px;
+    }
+
+    h3{
+      color:var(--azul);
+      font-size:1.35rem;
+      margin-bottom:10px;
+    }
+
+    p.lead{
+      font-size:clamp(1.15rem,2vw,1.55rem);
+      max-width:900px;
+      color:#3d4b53;
+      margin-bottom:30px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:18px;
+    }
+
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+    .grid.four{grid-template-columns:repeat(4,1fr)}
+
+    .card{
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(36,75,90,.12);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:0 18px 40px rgba(36,75,90,.08);
+      backdrop-filter:blur(8px);
+    }
+
+    .card strong{
+      color:var(--azul);
+    }
+
+    .problem{
+      border-left:8px solid var(--rojo);
+    }
+
+    .solution{
+      border-left:8px solid var(--verde);
+    }
+
+    .number{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      background:var(--naranja);
+      color:#fff;
+      border-radius:14px;
+      font-weight:900;
+      margin-bottom:14px;
+      box-shadow:0 10px 18px rgba(219,96,21,.22);
+    }
+
+    ul{
+      margin-left:20px;
+      margin-top:10px;
+    }
+
+    li{margin:8px 0}
+
+    .quote{
+      background:var(--azul);
+      color:#fff;
+      border-radius:28px;
+      padding:34px;
+      font-size:1.35rem;
+      max-width:980px;
+      box-shadow:0 20px 45px rgba(36,75,90,.2);
+      border-bottom:8px solid var(--amarillo);
+    }
+
+    .route{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:14px;
+      margin-top:25px;
+    }
+
+    .step{
+      background:#fff;
+      border-radius:22px;
+      padding:20px;
+      text-align:center;
+      border:1px solid rgba(36,75,90,.12);
+      box-shadow:0 12px 24px rgba(36,75,90,.07);
+    }
+
+    .step .icon{
+      font-size:2rem;
+      margin-bottom:8px;
+    }
+
+    .canvas-demo{
+      background:#f8fafb;
+      border:1px solid #dbe4e8;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 22px 55px rgba(36,75,90,.16);
+      margin-top:18px;
+    }
+
+    .canvas-header{
+      background:var(--azul);
+      color:#fff;
+      padding:18px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+    }
+
+    .canvas-header .pill{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.25);
+      padding:7px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:.85rem;
+      white-space:nowrap;
+    }
+
+    .module{
+      padding:18px 24px;
+      display:grid;
+      gap:12px;
+      background:#fff;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns:44px 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:15px;
+      border:1px solid #e2eaee;
+      border-radius:18px;
+      background:#fff;
+    }
+
+    .item-icon{
+      width:44px;
+      height:44px;
+      display:grid;
+      place-items:center;
+      border-radius:15px;
+      background:rgba(247,190,0,.22);
+      color:var(--azul);
+      font-weight:900;
+      font-size:1.2rem;
+    }
+
+    .item h4{
+      color:var(--azul);
+      font-size:1.02rem;
+      margin-bottom:3px;
+    }
+
+    .item p{
+      color:#596970;
+      font-size:.92rem;
+    }
+
+    .badge{
+      background:rgba(45,138,87,.1);
+      color:var(--verde);
+      border-radius:999px;
+      padding:6px 10px;
+      font-weight:800;
+      font-size:.82rem;
+      white-space:nowrap;
+    }
+
+    .demo-lesson{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin-top:18px;
+    }
+
+    .mini-screen{
+      background:#fff;
+      border-radius:24px;
+      padding:24px;
+      border:1px solid rgba(36,75,90,.12);
+      box-shadow:0 16px 35px rgba(36,75,90,.08);
+    }
+
+    .video-box{
+      aspect-ratio:16/9;
+      background:linear-gradient(135deg,var(--azul),#386b7d);
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:3rem;
+      margin:14px 0;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .video-box::after{
+      content:"Microvideo 1 · 4 min";
+      position:absolute;
+      left:16px;
+      bottom:14px;
+      background:rgba(0,0,0,.22);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    .practice{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .angle{
+      background:#f7fafb;
+      border:1px dashed #c8d5da;
+      border-radius:18px;
+      padding:16px;
+      text-align:center;
+      min-height:110px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:8px;
+      font-weight:800;
+      color:var(--azul);
+    }
+
+    .angle span{font-size:2.2rem;color:var(--naranja)}
+
+    .footer-note{
+      position:absolute;
+      bottom:34px;
+      right:7vw;
+      color:#6b7980;
+      font-size:.9rem;
+    }
+
+    .btn-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:var(--naranja);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:800;
+      text-decoration:none;
+      box-shadow:0 12px 24px rgba(219,96,21,.22);
+    }
+
+    .btn.secondary{
+      background:var(--azul);
+    }
+
+    @media (max-width:900px){
+      .grid,.grid.two,.grid.four,.route,.demo-lesson{grid-template-columns:1fr}
+      .slide{padding:88px 6vw 56px}
+      .brand{top:24px;left:6vw}
+      .slide::before{inset:12px;border-radius:22px}
+      .canvas-header{flex-direction:column;align-items:flex-start}
+      .item{grid-template-columns:40px 1fr}
+      .badge{grid-column:2}
+    }
+
+    @media print{
+      body{background:#fff}
+      .deck{overflow:visible}
+      .slide{page-break-after:always;min-height:100vh}
+      .slide::before{border-color:#d9e2e6}
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Escolaris · Rediseño curricular</span></div>
+      <span class="tag">Matemática · 4.º primaria · Canvas LMS</span>
+      <h1>Rediseñar Matemática como una ruta de aprendizaje guiado</h1>
+      <p class="lead">La propuesta no es agregar más recursos. Es cambiar la experiencia: que el estudiante comprenda, observe, practique, aplique y demuestre dominio.</p>
+      <div class="btn-row">
+        <a class="btn" href="#propuesta">Ver propuesta</a>
+        <a class="btn secondary" href="#demo">Ver demo de lección</a>
+      </div>
+      <div class="footer-note">Usa ↑ ↓ o desplázate para presentar</div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Diagnóstico</span></div>
+      <span class="tag">Situación actual</span>
+      <h2>El curso funciona como lista de recursos, no como experiencia matemática</h2>
+      <div class="grid two">
+        <div class="card problem">
+          <h3>Problema central</h3>
+          <p>La estructura actual organiza guías, ejercicios, foros, juegos, evaluaciones y videos en una secuencia plana. El estudiante ve elementos, pero no necesariamente identifica una ruta para aprender.</p>
+        </div>
+        <div class="card problem">
+          <h3>Riesgo pedagógico</h3>
+          <p>En Matemática, una lista de tareas puede generar cumplimiento, pero no comprensión. El estudiante necesita modelamiento, práctica progresiva, retroalimentación y aplicación contextualizada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Fundamento</span></div>
+      <span class="tag">Por qué Matemática debe ser diferente</span>
+      <h2>Matemática no se aprende solo viendo contenido</h2>
+      <div class="grid three">
+        <div class="card">
+          <div class="number">1</div>
+          <h3>Comprensión conceptual</h3>
+          <p>El estudiante debe entender qué significa el concepto antes de repetir un procedimiento.</p>
+        </div>
+        <div class="card">
+          <div class="number">2</div>
+          <h3>Modelamiento paso a paso</h3>
+          <p>Debe observar cómo se resuelve, cómo se piensa y cómo se verifica una respuesta.</p>
+        </div>
+        <div class="card">
+          <div class="number">3</div>
+          <h3>Práctica con retroalimentación</h3>
+          <p>La práctica debe avanzar de ejercicios guiados a problemas reales y contextualizados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="propuesta">
+      <div class="brand"><div class="owl"></div><span>Propuesta</span></div>
+      <span class="tag">Ruta Matemática Escolaris</span>
+      <h2>Comprendo · Observo · Practico · Aplico · Demuestro</h2>
+      <p class="lead">Una estructura repetible para cada lección, con ajustes según la complejidad del tema.</p>
+      <div class="route">
+        <div class="step"><div class="icon">💡</div><h3>Comprendo</h3><p>Meta, vocabulario y utilidad del tema.</p></div>
+        <div class="step"><div class="icon">▶</div><h3>Observo</h3><p>Microvideo y ejemplo resuelto.</p></div>
+        <div class="step"><div class="icon">✍</div><h3>Practico</h3><p>Ejercicios guiados con pistas.</p></div>
+        <div class="step"><div class="icon">🏠</div><h3>Aplico</h3><p>Problema contextualizado.</p></div>
+        <div class="step"><div class="icon">✓</div><h3>Demuestro</h3><p>Autoevaluación y evidencia final.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Videos con IA</span></div>
+      <span class="tag">Postura institucional sugerida</span>
+      <h2>La IA puede apoyar, pero no debe dirigir el diseño matemático</h2>
+      <div class="quote">
+        “En Matemática, el centro no debe ser producir videos bonitos. El centro debe ser diseñar una ruta que enseñe a pensar, resolver, verificar y aplicar.”
+      </div>
+      <div class="grid two">
+        <div class="card solution">
+          <h3>Uso recomendable</h3>
+          <ul>
+            <li>Microvideos de 3 a 6 minutos.</li>
+            <li>Explicaciones visuales y concretas.</li>
+            <li>Apoyo para introducciones o repasos.</li>
+          </ul>
+        </div>
+        <div class="card problem">
+          <h3>Uso no recomendable</h3>
+          <ul>
+            <li>Videos largos sin práctica.</li>
+            <li>Explicaciones genéricas no alineadas al grado.</li>
+            <li>Sustituir el diseño didáctico por producción audiovisual.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Canvas LMS</span></div>
+      <span class="tag">Nueva organización sugerida</span>
+      <h2>Así se vería una lección mejor estructurada en Canvas</h2>
+      <div class="canvas-demo">
+        <div class="canvas-header">
+          <div>
+            <strong>LECCIÓN 1 · Clasificación y medición de ángulos, tipos de rectas</strong>
+            <div style="opacity:.8;font-size:.92rem;margin-top:4px">Bloque 1 · Matemática 4.º primaria</div>
+          </div>
+          <span class="pill">Ruta completa de aprendizaje</span>
+        </div>
+        <div class="module">
+          <div class="item"><div class="item-icon">1</div><div><h4>Inicio de la lección</h4><p>Qué aprenderás, para qué sirve y qué entregarás.</p></div><span class="badge">Ver</span></div>
+          <div class="item"><div class="item-icon">2</div><div><h4>Microvideos explicativos</h4><p>Ángulos, uso del transportador, rectas paralelas y perpendiculares.</p></div><span class="badge">Ver</span></div>
+          <div class="item"><div class="item-icon">3</div><div><h4>Guía didáctica interactiva</h4><p>Conceptos, imágenes, ejemplos y preguntas rápidas.</p></div><span class="badge">Completar</span></div>
+          <div class="item"><div class="item-icon">4</div><div><h4>Práctica guiada</h4><p>Ejercicios con pistas y ejemplos resueltos.</p></div><span class="badge">Practicar</span></div>
+          <div class="item"><div class="item-icon">5</div><div><h4>Ejercicio contextualizado</h4><p>Plano sencillo de una habitación usando ángulos y rectas.</p></div><span class="badge">Entregar</span></div>
+          <div class="item"><div class="item-icon">6</div><div><h4>Autoevaluación y evaluación</h4><p>Verificación rápida antes de demostrar dominio.</p></div><span class="badge">Evaluar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="demo">
+      <div class="brand"><div class="owl"></div><span>Demo de lección</span></div>
+      <span class="tag">Semana 1 · Lección 1</span>
+      <h2>Demo: Clasificación y medición de ángulos, tipos de rectas</h2>
+      <div class="demo-lesson">
+        <div class="mini-screen">
+          <h3>1. Microvideo por tema</h3>
+          <p>Video breve con explicación visual y ejemplo concreto.</p>
+          <div class="video-box">▶</div>
+          <p><strong>Objetivo:</strong> reconocer ángulos agudos, rectos y obtusos en objetos del entorno.</p>
+        </div>
+        <div class="mini-screen">
+          <h3>2. Guía interactiva</h3>
+          <p>El estudiante clasifica, compara y justifica.</p>
+          <div class="practice">
+            <div class="angle"><span>∠</span>Agudo<br><small>Menor de 90°</small></div>
+            <div class="angle"><span>⊾</span>Recto<br><small>Igual a 90°</small></div>
+            <div class="angle"><span>∡</span>Obtuso<br><small>Mayor de 90°</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Ejercicio contextualizado</span></div>
+      <span class="tag">Aplicación del aprendizaje</span>
+      <h2>Ejercicio práctico: diseña un plano simple</h2>
+      <div class="grid two">
+        <div class="card solution">
+          <h3>Consigna para el estudiante</h3>
+          <p>Dibuja el plano sencillo de una habitación, patio o aula. Identifica al menos:</p>
+          <ul>
+            <li>2 rectas paralelas.</li>
+            <li>2 rectas perpendiculares.</li>
+            <li>1 ángulo agudo, 1 recto y 1 obtuso.</li>
+            <li>1 medición usando transportador.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Criterios de evaluación</h3>
+          <ul>
+            <li>Clasifica correctamente ángulos y rectas.</li>
+            <li>Usa vocabulario matemático adecuado.</li>
+            <li>Muestra procedimiento, no solo respuesta.</li>
+            <li>Relaciona el tema con su entorno.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="owl"></div><span>Cierre</span></div>
+      <span class="tag">Mensaje final para la reunión</span>
+      <h2>La mejora no es tecnológica. Es pedagógica.</h2>
+      <div class="quote">
+        “El rediseño de Matemática debe pasar de una lista de tareas a una ruta de aprendizaje. La tecnología, incluyendo IA, debe servir a esa ruta; no reemplazarla.”
+      </div>
+      <div class="grid three">
+        <div class="card"><h3>Menos dispersión</h3><p>Una estructura clara por lección.</p></div>
+        <div class="card"><h3>Más comprensión</h3><p>Modelamiento, práctica y aplicación.</p></div>
+        <div class="card"><h3>Mejor evidencia</h3><p>Evaluaciones alineadas al dominio real.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
